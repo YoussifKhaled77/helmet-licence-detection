@@ -32,4 +32,4 @@ WORKERS = 4
 
 # --- Demo / inference defaults ------------------------------------------
 IOU = 0.45
-CONF = 0.35  # placeholder: final value picked by the threshold sweep in evaluation
+CONF = 0.35  # sweep pick: F1 0.8201 vs best 0.8322 at 0.45, higher no-helmet recall (see results/metrics.json demo_conf)
