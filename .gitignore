@@ -1,0 +1,27 @@
+# Local-only raw data (public Roboflow dataset, documented in README)
+data/
+videos/input/
+
+# Training artifacts
+runs/
+*.pt
+*.onnx
+*.engine
+*.cache
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Agent workspace files
+.opencode/
+opencode.jsonc
+docs/
+Object_Detection_Final_Task.pdf
+
+# OS / editors
+.DS_Store
+Thumbs.db
