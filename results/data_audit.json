@@ -1,0 +1,501 @@
+{
+  "generated_at": "2026-12-22T21:30:23+00:00",
+  "ok": true,
+  "checks": {
+    "train_class_counts_match": true,
+    "train_no_missing_labels": true,
+    "train_no_orphan_labels": true,
+    "train_no_bad_label_lines": true,
+    "train_no_unreadable_images": true,
+    "valid_class_counts_match": true,
+    "valid_no_missing_labels": true,
+    "valid_no_orphan_labels": true,
+    "valid_no_bad_label_lines": true,
+    "valid_no_unreadable_images": true,
+    "test_class_counts_match": true,
+    "test_no_missing_labels": true,
+    "test_no_orphan_labels": true,
+    "test_no_bad_label_lines": true,
+    "test_no_unreadable_images": true,
+    "data_yaml_resolved": true,
+    "data_yaml_names_nc_paths": true
+  },
+  "warnings": [
+    "train: 8 empty label file(s)",
+    "test: 1 empty label file(s)",
+    "1 exact cross-split duplicate group(s)",
+    "13 near-duplicate cross-split stem collision(s)"
+  ],
+  "splits": {
+    "train": {
+      "images": 1070,
+      "label_files": 1070,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "empty_label_files": 8,
+      "bad_label_lines": 0,
+      "boxes": 1735,
+      "class_counts": {
+        "With Helmet": 582,
+        "Without Helmet": 573,
+        "licence": 580
+      },
+      "image_sizes": {
+        "width": {
+          "min": 170,
+          "median": 400.0,
+          "max": 6144
+        },
+        "height": {
+          "min": 131,
+          "median": 303.0,
+          "max": 8192
+        }
+      },
+      "unreadable_images": 0
+    },
+    "valid": {
+      "images": 309,
+      "label_files": 309,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "empty_label_files": 0,
+      "bad_label_lines": 0,
+      "boxes": 530,
+      "class_counts": {
+        "With Helmet": 196,
+        "Without Helmet": 163,
+        "licence": 171
+      },
+      "image_sizes": {
+        "width": {
+          "min": 183,
+          "median": 400.0,
+          "max": 2048
+        },
+        "height": {
+          "min": 114,
+          "median": 303.0,
+          "max": 1536
+        }
+      },
+      "unreadable_images": 0
+    },
+    "test": {
+      "images": 154,
+      "label_files": 154,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "empty_label_files": 1,
+      "bad_label_lines": 0,
+      "boxes": 237,
+      "class_counts": {
+        "With Helmet": 79,
+        "Without Helmet": 73,
+        "licence": 85
+      },
+      "image_sizes": {
+        "width": {
+          "min": 150,
+          "median": 400.0,
+          "max": 2048
+        },
+        "height": {
+          "min": 162,
+          "median": 300.0,
+          "max": 1536
+        }
+      },
+      "unreadable_images": 0
+    }
+  },
+  "totals": {
+    "images": 1533,
+    "label_files": 1533,
+    "boxes": 2502,
+    "missing_labels": 0,
+    "orphan_labels": 0,
+    "empty_label_files": 9,
+    "bad_label_lines": 0,
+    "class_counts": {
+      "With Helmet": 857,
+      "Without Helmet": 809,
+      "licence": 836
+    }
+  },
+  "label_issues": {
+    "train": {
+      "missing_labels": [],
+      "orphan_labels": [],
+      "empty_label_files": [
+        "train/labels/1-73-_jpg.rf.d25a0daf8cccb9a1b728f19f29c568c7.txt",
+        "train/labels/BikesHelmets103_png.rf.d6316bd26763aed7ee4abd72e8c1b872.txt",
+        "train/labels/BikesHelmets279_png.rf.32831f8b0f287e7f097ddd5b48bac930.txt",
+        "train/labels/BikesHelmets35_png.rf.d8e17ae48bb4778050358e4c0a17bd47.txt",
+        "train/labels/BikesHelmets441_png.rf.bed446721d86e7c4d3f0ccc6e78277ad.txt",
+        "train/labels/BikesHelmets459_png.rf.60befa14e49a6f894545ba0484ccedec.txt",
+        "train/labels/BikesHelmets735_png.rf.dc8150f3dfb32b91922c69396d12b4bf.txt",
+        "train/labels/BikesHelmets764_png.rf.34019cc2deb4d10f9cc11f788e711b3f.txt"
+      ],
+      "bad_lines": [],
+      "unreadable_images": []
+    },
+    "valid": {
+      "missing_labels": [],
+      "orphan_labels": [],
+      "empty_label_files": [],
+      "bad_lines": [],
+      "unreadable_images": []
+    },
+    "test": {
+      "missing_labels": [],
+      "orphan_labels": [],
+      "empty_label_files": [
+        "test/labels/BikesHelmets326_png.rf.0a85ce02f7f9ba1f7fbf02f3fc5de15c.txt"
+      ],
+      "bad_lines": [],
+      "unreadable_images": []
+    },
+    "expected_class_counts": {
+      "train": {
+        "With Helmet": 582,
+        "Without Helmet": 573,
+        "licence": 580
+      },
+      "valid": {
+        "With Helmet": 196,
+        "Without Helmet": 163,
+        "licence": 171
+      },
+      "test": {
+        "With Helmet": 79,
+        "Without Helmet": 73,
+        "licence": 85
+      }
+    }
+  },
+  "box_stats": {
+    "With Helmet": {
+      "boxes": 857,
+      "norm_width": {
+        "min": 0.0233,
+        "median": 0.1,
+        "mean": 0.1141,
+        "max": 0.5482
+      },
+      "norm_height": {
+        "min": 0.037,
+        "median": 0.1574,
+        "mean": 0.1716,
+        "max": 0.7957
+      },
+      "median_px_at_640": {
+        "width": 64.0,
+        "height": 100.7
+      }
+    },
+    "Without Helmet": {
+      "boxes": 809,
+      "norm_width": {
+        "min": 0.0165,
+        "median": 0.0784,
+        "mean": 0.0857,
+        "max": 0.3
+      },
+      "norm_height": {
+        "min": 0.0057,
+        "median": 0.1353,
+        "mean": 0.1413,
+        "max": 0.4402
+      },
+      "median_px_at_640": {
+        "width": 50.2,
+        "height": 86.6
+      }
+    },
+    "licence": {
+      "boxes": 836,
+      "norm_width": {
+        "min": 0.0225,
+        "median": 0.1559,
+        "mean": 0.1735,
+        "max": 0.972
+      },
+      "norm_height": {
+        "min": 0.0141,
+        "median": 0.1653,
+        "mean": 0.1576,
+        "max": 0.8
+      },
+      "median_px_at_640": {
+        "width": 99.8,
+        "height": 105.8
+      }
+    }
+  },
+  "duplicates": {
+    "algorithm": "sha256 of file bytes",
+    "group_count": 1,
+    "cross_split_group_count": 1,
+    "groups": [
+      {
+        "sha256": "ecf1ca6cd647582e85edcf6322c171733d52faba0925d843e8daef7b42d35397",
+        "cross_split": true,
+        "files": [
+          "train/Cars118_png.rf.5f320a70630f8e03a4892d0c889d11e8.jpg",
+          "valid/Cars225_png.rf.f3128ddf291046fc64d1883e90584971.jpg"
+        ]
+      }
+    ]
+  },
+  "near_duplicates": {
+    "method": "base stem = stem minus .rf.<hash> minus trailing _jpg/_jpeg/_png/_jfif",
+    "collision_count": 13,
+    "by_split_pair": {
+      "test<->train": 6,
+      "test<->valid": 2,
+      "train<->valid": 9
+    },
+    "collisions": [
+      {
+        "base": "1-1-",
+        "splits": {
+          "train": [
+            "1-1-_jpeg.rf.7a30be8ad067fe86fc5980dc33642bb9.jpg",
+            "1-1-_jpg.rf.140fa5998b9a4dbda2264ce92e0eacb8.jpg"
+          ],
+          "valid": [
+            "1-1-_png.rf.3a42b7659203d06a1129ecf8c39277d6.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-10-",
+        "splits": {
+          "train": [
+            "1-10-_jpeg.rf.6682063ce202382dc14e22cae233f585.jpg",
+            "1-10-_png.rf.3b2f8ac3a90b4cc85b8ac1150aa115ce.jpg"
+          ],
+          "valid": [
+            "1-10-_jpg.rf.cd7a58b9aed2a59e4ec33a4040e3a832.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-13-",
+        "splits": {
+          "test": [
+            "1-13-_jpg.rf.305c3e2e0b97079880ba67e3b6361e0c.jpg"
+          ],
+          "train": [
+            "1-13-_jpeg.rf.f9370b1590ad9a52b7fb8e8e786ace9e.jpg",
+            "1-13-_png.rf.3d98552f5c590422cd50349ec149895e.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-14-",
+        "splits": {
+          "train": [
+            "1-14-_png.rf.ed26dac3a3e704fb93fb393c6d5daa5f.jpg"
+          ],
+          "valid": [
+            "1-14-_jpg.rf.baa05234cd4befec9f2737b70e4f461f.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-17-",
+        "splits": {
+          "test": [
+            "1-17-_jpg.rf.df5a57d557fb7007c0e68c87125497c7.jpg"
+          ],
+          "train": [
+            "1-17-_png.rf.6e3a38c8b6194a0e735def4761e047a0.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-18-",
+        "splits": {
+          "test": [
+            "1-18-_png.rf.7d51f5cdbf6264a49048caf0614fbc9e.jpg"
+          ],
+          "train": [
+            "1-18-_jpg.rf.3a60330e5f29e595d89cd41168b82782.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-20-",
+        "splits": {
+          "train": [
+            "1-20-_png.rf.6d55bf6e1b249aef623181d4cd12829b.jpg"
+          ],
+          "valid": [
+            "1-20-_jpg.rf.9fb7feb1a2fcba6c238b354b0c71be12.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-21-",
+        "splits": {
+          "train": [
+            "1-21-_png.rf.acb3d7fbbd2c29941621ce4d2f4adb37.jpg"
+          ],
+          "valid": [
+            "1-21-_jpg.rf.880fce95f4e263b463559973f94e6697.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-5-",
+        "splits": {
+          "test": [
+            "1-5-_jpeg.rf.be2dc2f6ff6d1ce03547f76d9d843619.jpg"
+          ],
+          "train": [
+            "1-5-_jpg.rf.fed3eef7c3a574f745a4e2888ac54507.jpg"
+          ],
+          "valid": [
+            "1-5-_png.rf.8d4e2c43942f2af915551b79657e5c49.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-6-",
+        "splits": {
+          "train": [
+            "1-6-_jpg.rf.d03183322409a3dac52076778849eca5.jpg",
+            "1-6-_png.rf.2533701e1c9cb4819563dcb9d588e374.jpg"
+          ],
+          "valid": [
+            "1-6-_jpeg.rf.84165d0757392f1259b6d8bae0fab9fd.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-7-",
+        "splits": {
+          "test": [
+            "1-7-_jpeg.rf.ad449b883408620c58f51b27d040b61e.jpg"
+          ],
+          "train": [
+            "1-7-_jpg.rf.f3998aabd6480f90d2e5a74597d06f60.jpg"
+          ],
+          "valid": [
+            "1-7-_png.rf.050c06a69066b65cf72a04473db053fc.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-8-",
+        "splits": {
+          "test": [
+            "1-8-_jpg.rf.08bf6763f3efb02d2f64e5331d4754eb.jpg"
+          ],
+          "train": [
+            "1-8-_jpeg.rf.31bf6199a6c8b9c533bc0ea814dad2e9.jpg",
+            "1-8-_png.rf.568fe848d6782955312311c815b3fc7a.jpg"
+          ]
+        }
+      },
+      {
+        "base": "1-9-",
+        "splits": {
+          "train": [
+            "1-9-_jpg.rf.186be06d4e9e611e5098afa13a81770e.jpg"
+          ],
+          "valid": [
+            "1-9-_jpeg.rf.d13b5ec873ddf405a4404c0ac5a6283f.jpg",
+            "1-9-_png.rf.013909b6efcd0ba36413b008a338a1f3.jpg"
+          ]
+        }
+      }
+    ]
+  },
+  "data_yaml": {
+    "path": "<project-root>\\data\\dataset\\data.yaml",
+    "resolved": true,
+    "nc": 3,
+    "names": [
+      "With Helmet",
+      "Without Helmet",
+      "licence"
+    ],
+    "names_match_expected": true,
+    "nc_match": true,
+    "train": "<project-root>\\data\\dataset\\train\\images",
+    "val": "<project-root>\\data\\dataset\\valid\\images",
+    "test": "<project-root>\\data\\dataset\\test\\images",
+    "paths_exist": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "packages": {
+      "ultralytics": "8.4.146",
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "opencv-python": "5.0.0.93",
+      "numpy": "2.4.6"
+    },
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "tooling_available": {
+      "nbformat": true,
+      "nbclient": true,
+      "ipykernel": true,
+      "nbconvert": true,
+      "pytest": true,
+      "pypdf": false,
+      "reportlab": false
+    },
+    "tooling_versions": {
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "ipykernel": "7.3.0",
+      "nbconvert": "7.17.1",
+      "pytest": "9.1.1",
+      "pypdf": null,
+      "reportlab": null
+    },
+    "browsers": {
+      "edge": [
+        "msedge.exe"
+      ],
+      "chrome": [
+        "chrome.exe",
+        "<user-home>\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe"
+      ]
+    }
+  },
+  "videos": [
+    {
+      "file": "gettyimages-2232838082-640_adpp.mp4",
+      "ok": true,
+      "fps": 59.94,
+      "frames": 1274,
+      "width": 768,
+      "height": 432,
+      "duration_s": 21.25
+    },
+    {
+      "file": "gettyimages-467826469-640_adpp.mp4",
+      "ok": true,
+      "fps": 23.976,
+      "frames": 728,
+      "width": 768,
+      "height": 432,
+      "duration_s": 30.36
+    },
+    {
+      "file": "gettyimages-470077914-640_adpp.mp4",
+      "ok": true,
+      "fps": 24.0,
+      "frames": 317,
+      "width": 768,
+      "height": 432,
+      "duration_s": 13.21
+    }
+  ]
+}

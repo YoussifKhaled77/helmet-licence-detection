@@ -5,6 +5,7 @@ videos/input/
 # Training artifacts
 runs/
 *.pt
+!model/best.pt
 *.onnx
 *.engine
 *.cache

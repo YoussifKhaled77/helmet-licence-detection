@@ -1,0 +1,16 @@
+# Verified on: Python 3.11.9, Windows 11, RTX 5060 Ti
+# Runtime
+ultralytics==8.4.146
+torch
+torchvision
+opencv-python
+numpy
+matplotlib
+pandas
+PyYAML
+
+# Notebook / report tooling
+nbformat
+nbclient
+nbconvert
+ipykernel
