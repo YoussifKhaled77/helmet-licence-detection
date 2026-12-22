@@ -1,0 +1,13 @@
+{
+  "run_dir": "<project-root>\\runs\\detect\\helmet_yolo11s",
+  "best_pt": "<project-root>\\model\\best.pt",
+  "epochs_completed": 78,
+  "duration_min": 15.15,
+  "final_train_loss": 2.5855,
+  "metrics": {
+    "metrics/precision(B)": 0.79725,
+    "metrics/recall(B)": 0.77177,
+    "metrics/mAP50(B)": 0.79689,
+    "metrics/mAP50-95(B)": 0.45363
+  }
+}

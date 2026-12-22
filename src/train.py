@@ -65,6 +65,29 @@ def to_float(value: object) -> object:
         return str(value)
 
 
+def csv_row_metrics(run_dir: Path, row: int = -1) -> dict:
+    """Metrics/* columns of one results.csv row (default: the last row)."""
+    csv_path = run_dir / "results.csv"
+    if not csv_path.exists():
+        return {}
+    with csv_path.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows:
+        return {}
+    return {k.strip(): to_float(v) for k, v in rows[row].items()
+            if k.strip().startswith("metrics/")}
+
+
+def completed_epochs(run_dir: Path, requested: int) -> int:
+    """Actual epoch count = rows in results.csv (early stopping may cut it short)."""
+    csv_path = run_dir / "results.csv"
+    if not csv_path.exists():
+        return requested
+    with csv_path.open(newline="", encoding="utf-8") as fh:
+        rows = sum(1 for _ in csv.DictReader(fh))
+    return rows if rows else requested
+
+
 def final_train_loss(run_dir: Path) -> float | None:
     """Sum of the last row's train/* losses from results.csv, if present."""
     csv_path = run_dir / "results.csv"
@@ -116,10 +139,13 @@ def publish_full_run(run_dir: Path, epochs: int, duration_min: float, trainer) -
 
     # 3) machine-readable summary (metrics keys vary between versions -> dump all)
     metrics = {k: to_float(v) for k, v in (getattr(trainer, "metrics", None) or {}).items()}
+    if not metrics:
+        # trainer.metrics can be empty after the final best.pt validation -> use results.csv
+        metrics = csv_row_metrics(run_dir, row=-1)
     summary = {
         "run_dir": str(run_dir),
         "best_pt": str(BEST_MODEL_PATH),
-        "epochs_completed": epochs,
+        "epochs_completed": completed_epochs(run_dir, epochs),  # actual rows, not requested
         "duration_min": round(duration_min, 2),
         "final_train_loss": final_train_loss(run_dir),
         "metrics": metrics,
