@@ -20,7 +20,7 @@ This project detects three classes in one pass:
 
 ## 2. Results
 
-All numbers from [`results/metrics.json`](results/metrics.json) (conf 0.001, IoU 0.7, imgsz 640, `model/best.pt`).
+All numbers from [`results/metrics.json`](results/metrics.json) (conf 0.001, IoU 0.7, imgsz 640, `model/best.pt`). The P/R columns are Ultralytics max-F1 operating points (`box.mp`/`box.mr`), not fixed-confidence values; per-confidence P/R is in the threshold sweep.
 
 ### Overall metrics
 

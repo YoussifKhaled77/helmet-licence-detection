@@ -642,6 +642,7 @@ def test_git_hygiene():
     excluded_prefixes = ["data/", "videos/", "runs/", ".opencode/", "docs/"]
     for prefix in excluded_prefixes:
         matching = [f for f in tracked if f.startswith(prefix)]
+        assert not matching, f"tracked files under excluded prefix '{prefix}': {matching}"
 
 
 # ===================================================================

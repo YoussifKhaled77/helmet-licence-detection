@@ -2,7 +2,7 @@
 
 ## Training summary
 - yolo11s COCO-pretrained, imgsz 640, batch 16, max 120 epochs, patience 30, seed 0; early-stopped at epoch 78 after 15.15 min on RTX 5060 Ti 16 GB.
-- Best epoch 48: val mAP50 0.843 / mAP50-95 0.488 (results/train/summary.json).
+- Best epoch 48: val mAP50 0.843 / mAP50-95 0.488 (results/train/results.csv).
 - Dataset: train 1070 img / 1735 boxes, valid 309 / 530, test 154 / 237; 9 empty labels; image sizes 170-6144 px (median 400x303); 1 exact duplicate (train<->valid only); 6 train<->test near-duplicate stems.
 
 ## Overall metrics (model/best.pt, conf 0.001, iou 0.7, imgsz 640)
