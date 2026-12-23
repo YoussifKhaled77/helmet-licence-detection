@@ -34,3 +34,10 @@
 ## Confusion matrix (val run, conf 0.001)
 - Observed (results/plots/val_confusion_matrix_normalized.png): diagonal 0.59 / 0.58 / 0.98 (With Helmet / Without Helmet / licence); missed-GT row 0.02 / 0.07 / 0.02; false-positive column 0.29 / 0.49 / 0.22 of 3039 low-confidence FP boxes.
 - Hypothesis: matrix matching is class-agnostic IoU > 0.45, so conf 0.001 junk boxes steal GT matches and depress the helmet diagonals. Observed support: raw matrix at conf 0.30 has diagonal 170/196, 115/163, 155/171 (0.867 / 0.706 / 0.906).
+
+## Unseen predictions (T-006, conf 0.35 / iou 0.45 / imgsz 640)
+- 154 test images -> 268 predictions (1.7403/img); per-class pred vs GT: With Helmet 99/79, Without Helmet 83/73, licence 86/85.
+- Greedy IoU>=0.5 match: 37 missed GT boxes, 14 wrong-class predictions, 68 extra predictions; 24 images have >=1 missed GT, 9 images get zero detections, 27 detections sit in borderline [0.35, 0.45).
+- 10 annotated examples in results/unseen_predictions/selected/ (2 easy, 2 dense, 4 failures, 1 tiny-plate failure, 1 negative); 3 annotated middle frames in results/unseen_predictions/video_frames/; full numbers in results/unseen_predictions/predictions.json.
+- Top failure causes (evidence in results/failure_analysis.md): tiny/distant heads and plates below ~10-18 px missed (1-63, Cars146, Cars277, BikesHelmets462); off-distribution B&W vintage photo total miss (BikesHelmets540); duplicate conflicting helmet boxes on negative image BikesHelmets326 (Without Helmet 0.4367 + With Helmet 0.3916, GT empty).
+- Demo conf 0.35 reference: keeps recall-oriented sweep pick (see threshold_sweep), but drops all boxes <0.35 — 9 test images end with zero boxes; analysis in results/failure_analysis.md.
