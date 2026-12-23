@@ -41,3 +41,7 @@
 - 10 annotated examples in results/unseen_predictions/selected/ (2 easy, 2 dense, 4 failures, 1 tiny-plate failure, 1 negative); 3 annotated middle frames in results/unseen_predictions/video_frames/; full numbers in results/unseen_predictions/predictions.json.
 - Top failure causes (evidence in results/failure_analysis.md): tiny/distant heads and plates below ~10-18 px missed (1-63, Cars146, Cars277, BikesHelmets462); off-distribution B&W vintage photo total miss (BikesHelmets540); duplicate conflicting helmet boxes on negative image BikesHelmets326 (Without Helmet 0.4367 + With Helmet 0.3916, GT empty).
 - Demo conf 0.35 reference: keeps recall-oriented sweep pick (see threshold_sweep), but drops all boxes <0.35 — 9 test images end with zero boxes; analysis in results/failure_analysis.md.
+
+## Video demo (T-007, conf 0.35 / iou 0.45 / imgsz 640)
+- `demo/demo_video.mp4`: 317 frames, 768x432 @ 24 fps (13.2 s), `videos/input/gettyimages-470077914-640_adpp.mp4` chosen after a 1-frame/s probe (14/14 probed frames with detections, all 3 classes), 760 detections (With Helmet 585, Without Helmet 69, licence 106) in 306/317 frames.
+- Measured on RTX 5060 Ti: pipeline 33.7 FPS (9.42 s wall, decode+draw+encode included), model.predict 25.07 ms mean / 20.78 ms median per frame; stats in `results/demo_stats.json`, sample frames in `results/demo_frames/` (offline file processing, not live).

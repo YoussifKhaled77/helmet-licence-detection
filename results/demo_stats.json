@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-23T09:16:16+00:00",
+  "source_video": "videos\\input\\gettyimages-470077914-640_adpp.mp4",
+  "output_video": "demo\\demo_video.mp4",
+  "frames_processed": 317,
+  "input_frames": 317,
+  "width": 768,
+  "height": 432,
+  "fps": 24.0,
+  "duration_s": 13.21,
+  "model": "model/best.pt",
+  "imgsz": 640,
+  "conf": 0.35,
+  "iou": 0.45,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "pipeline_seconds": 9.417,
+  "pipeline_fps": 33.66,
+  "mean_inference_ms": 25.07,
+  "median_inference_ms": 20.78,
+  "total_detections": 760,
+  "detections_per_class": {
+    "With Helmet": 585,
+    "licence": 106,
+    "Without Helmet": 69
+  },
+  "frames_with_detections": 306,
+  "probe": {
+    "method": "conf/iou defaults, ~1 frame per second, all input videos",
+    "clips": [
+      {
+        "video": "gettyimages-2232838082-640_adpp.mp4",
+        "frames_with_detections": "22/22",
+        "detections": {
+          "licence": 37,
+          "With Helmet": 5
+        }
+      },
+      {
+        "video": "gettyimages-467826469-640_adpp.mp4",
+        "frames_with_detections": "20/31",
+        "detections": {
+          "Without Helmet": 32,
+          "With Helmet": 7
+        }
+      },
+      {
+        "video": "gettyimages-470077914-640_adpp.mp4",
+        "frames_with_detections": "14/14",
+        "detections": {
+          "With Helmet": 30,
+          "Without Helmet": 5,
+          "licence": 4
+        }
+      }
+    ],
+    "chosen": "gettyimages-470077914-640_adpp.mp4",
+    "reason": "14/14 probed frames with detections and all 3 classes present"
+  },
+  "output_verification": {
+    "frames_ok": true,
+    "size_ok": true,
+    "fps_ok": true,
+    "actual_frames": 317,
+    "actual_width": 768,
+    "actual_height": 432,
+    "actual_fps": 24.0,
+    "file_size_bytes": 7787178
+  },
+  "sample_frames": [
+    "results\\demo_frames\\frame_1.jpg",
+    "results\\demo_frames\\frame_2.jpg",
+    "results\\demo_frames\\frame_3.jpg"
+  ],
+  "notes": [
+    "pipeline_fps = frames / wall time and includes video decode + inference + drawing + mp4 encode, not inference alone",
+    "video is offline file processing, not a live camera stream",
+    "mean/median inference_ms time model.predict only"
+  ]
+}
