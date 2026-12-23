@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SRS — Helmet, No-Helmet and Licence Plate Detection for Street Riders</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header { border-bottom: 3px solid #0b5394; padding-bottom: 6px; margin-bottom: 8px; }
+  h1 { font-size: 17pt; margin: 0 0 2px 0; color: #0b5394; line-height: 1.15; }
+  .subtitle { font-size: 10.5pt; color: #444; margin: 0; }
+  .meta { font-size: 9.5pt; color: #333; margin-top: 4px; }
+  .meta strong { color: #0b5394; }
+  h2 {
+    font-size: 11.5pt; color: #fff; background: #0b5394;
+    margin: 10px 0 4px 0; padding: 3px 7px; border-radius: 3px;
+    break-after: avoid; page-break-after: avoid;
+  }
+  h3 { font-size: 10.2pt; margin: 7px 0 3px 0; color: #0b5394; break-after: avoid; }
+  p { margin: 3px 0; }
+  ul, ol { margin: 3px 0 3px 18px; padding: 0; }
+  li { margin: 1.5px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 4px 0; break-inside: avoid; page-break-inside: avoid; }
+  th, td { border: 1px solid #999; padding: 2.5px 5px; text-align: left; vertical-align: top; }
+  th { background: #dce9f7; font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  tr.total td { font-weight: 600; background: #f2f6fb; }
+  .callout {
+    background: #eef6ee; border-left: 4px solid #2e7d32;
+    padding: 4px 8px; margin: 5px 0; break-inside: avoid;
+  }
+  .warn {
+    background: #fdf3e3; border-left: 4px solid #e67e22;
+    padding: 4px 8px; margin: 5px 0; break-inside: avoid;
+  }
+  .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; margin: 6px 0; break-inside: avoid; }
+  .flow .step {
+    flex: 1 1 110px; background: #e8f0fa; border: 1.5px solid #0b5394;
+    border-radius: 4px; padding: 4px 5px; font-size: 8.8pt; text-align: center;
+  }
+  .flow .step b { display: block; font-size: 8.5pt; color: #0b5394; }
+  .flow .arrow { align-self: center; color: #0b5394; font-weight: bold; font-size: 11pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; break-inside: avoid; page-break-inside: avoid; }
+  figure { margin: 5px 0; break-inside: avoid; page-break-inside: avoid; }
+  figcaption { font-size: 8.5pt; color: #333; margin-top: 2px; }
+  img { max-width: 100%; height: auto; border: 1px solid #bbb; display: block; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f1f1; padding: 0 2px; }
+  footer {
+    margin-top: 10px; border-top: 2px solid #0b5394; padding-top: 5px;
+    font-size: 9pt; color: #333;
+  }
+  .small { font-size: 8.8pt; color: #444; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Helmet, No-Helmet and Licence Plate Detection for Street Riders</h1>
+  <p class="subtitle">Software Requirements Specification &amp; Project Documentation — 14-part SRS</p>
+  <p class="meta"><strong>Author:</strong> Youssif Khaled &nbsp;|&nbsp; <strong>Course:</strong> DOTPY Academy — Computer Vision Track — Object Detection Final Project &nbsp;|&nbsp; <strong>Model:</strong> YOLO11s (ultralytics 8.4.146, transfer learning from COCO)</p>
+</header>
+
+<h2>01 Project Title</h2>
+<p><strong>Helmet, No-Helmet and Licence Plate Detection for Street Riders</strong> — an object-detection system that finds riders on street traffic images and video, labels each rider <em>With Helmet</em> or <em>Without Helmet</em>, and locates vehicle licence plates, with a confidence score for every box. Author: Youssif Khaled.</p>
+
+<h2>02 Problem Statement</h2>
+<p>Motorcyclists and scooter riders without helmets are a leading cause of preventable road death and head injury, yet compliance is checked manually: a traffic officer or road-safety supervisor must physically watch riders pass, one by one. That check is slow, subjective, costly to staff across a whole city, and leaves no record — after an incident nobody can prove which rider was unprotected or where they were. Existing traffic cameras record everything, but the footage is only reviewed after something goes wrong, and manual review of hours of video does not scale.</p>
+<p>The problem is fundamentally spatial, not just categorical: a supervisor needs to know <em>which</em> rider has no helmet and <em>where</em> in the frame or scene they are, and enforcement needs a plate number to identify the vehicle. Classification ("someone in this image has no helmet") cannot answer that; only detection — a box, a class, a location per object — does. A CV system can screen recorded traffic video automatically, flag non-compliant riders with their position and nearby plate, and turn hours of footage into a short review list, cutting manual monitoring cost while producing an auditable record.</p>
+
+<h2>03 Proposed Solution</h2>
+<p>The system takes street traffic images or a traffic video file as input, resizes each frame to 640 px, and runs a YOLO11s detector fine-tuned on a public annotated dataset. The model outputs one bounding box per detected object with a class label (<code>With Helmet</code>, <code>Without Helmet</code>, <code>licence</code>) and a confidence between 0 and 1; boxes below the confidence threshold (0.35) are discarded and non-maximum suppression removes duplicates. The user receives an annotated image or video with boxes and labels drawn, plus per-class counts (e.g. <code>With Helmet 8, Without Helmet 3, licence 5</code>) and, in JSON form, the exact box coordinates and confidences — enough for a supervisor to see which rider is unprotected and where the plate is.</p>
+
+<h2>04 Objectives</h2>
+<ol>
+  <li><strong>Fine-tune YOLO11s with transfer learning</strong> from COCO-pretrained weights on the 1,070-image training split — <em>achieved</em>: 78 epochs completed (early stop), best epoch 48, 15.15 min on RTX 5060 Ti 16 GB.</li>
+  <li><strong>Measure P, R, mAP@0.5 and mAP@0.5:0.95</strong> overall and per class on validation and test — <em>achieved</em>: val mAP@0.5 0.844, test mAP@0.5 0.797 (Section 11).</li>
+  <li><strong>Reach recall ≥ 0.75 on <em>Without Helmet</em> on test</strong>, since a missed non-compliant rider is the costly error — <em>not achieved</em>: test recall 0.644 (0.569 on the clean test subset); the gap is analysed in Sections 11 and 13.</li>
+  <li><strong>Measure demo speed honestly</strong> on a video file — <em>achieved</em>: 33.7 FPS pipeline throughput (9.42 s for 317 frames), mean inference 25.07 ms/frame on RTX 5060 Ti.</li>
+  <li><strong>Defend the confidence threshold</strong> with a sweep at conf 0.25/0.30/0.35/0.45/0.50 and state its precision–recall trade-off — <em>achieved</em>: conf 0.35 chosen with recall-oriented reasoning (Section 11).</li>
+</ol>
+
+<h2>05 Target Users</h2>
+<table>
+  <tr><th>Role</th><th>Decision they make differently with this system</th></tr>
+  <tr><td><strong>Traffic safety officers / analysts</strong></td><td>Instead of watching full traffic footage line by line, they review a short list of flagged frames with boxes and confidence scores — they decide where to spend manual inspection time.</td></tr>
+  <tr><td><strong>Road-safety supervisors</strong></td><td>They identify <em>which</em> rider is not wearing a helmet and <em>where</em> in the scene it happened, and read the plate box for follow-up — previously only a general impression of "some riders are non-compliant" was possible.</td></tr>
+  <tr><td><strong>Researchers / students (CV)</strong></td><td>They use the documented baseline (dataset audit, per-class metrics, failure analysis) to compare models, thresholds or augmentation ideas against a reproducible reference.</td></tr>
+</table>
+
+<h2>06 System Input</h2>
+<ul>
+  <li><strong>Still images</strong> (JPG/PNG) from street traffic scenes, and <strong>video files</strong> whose frames are processed one by one (demo: 768×432 MP4). Source images are small: median 400×303 px (width range 150–6144 px across splits, audit <code>results/data_audit.json</code>).</li>
+  <li><strong>Model input size:</strong> every image/frames is resized to <code>imgsz=640</code> before inference, regardless of source resolution.</li>
+  <li><strong>Assumptions:</strong> daylight or well-lit colour photography, moderate camera angles, riders/vehicles large enough to occupy tens of pixels at 640 scale (median boxes at 640: 64×101, 50×87, 100×106 px per class).</li>
+  <li><strong>Out of scope:</strong> night-time and thermal footage, objects smaller than the model can resolve at 640 px (tiny distant heads/plates), any guarantee of live-stream or webcam operation — the demo is offline file processing.</li>
+</ul>
+
+<h2>07 System Output</h2>
+<ul>
+  <li><strong>Annotated image / video</strong>: one rectangle per detection, class label (<code>With Helmet</code> / <code>Without Helmet</code> / <code>licence</code>) and confidence in [0, 1] printed on each box.</li>
+  <li><strong>Derived counts / verdict</strong>: per-class totals per image or per video (e.g. 760 detections in the demo clip: With Helmet 585, licence 106, Without Helmet 69).</li>
+  <li><strong>Machine-readable formats:</strong> <code>results/unseen_predictions/predictions.json</code> (per-image boxes, classes, confidences, GT matching), annotated JPGs in <code>results/unseen_predictions/selected/</code>, output video <code>demo/demo_video.mp4</code>, demo statistics in <code>results/demo_stats.json</code>.</li>
+</ul>
+
+<h2>08 Dataset</h2>
+<table>
+  <tr><th style="width:22%">Item</th><th>Documented value</th></tr>
+  <tr><td><strong>Name</strong></td><td>Roboflow Universe — "Helmet and no helmet rider detection", version 6 (Balanced), YOLO export</td></tr>
+  <tr><td><strong>Source + licence</strong></td><td><a href="https://universe.roboflow.com/gw-khadatkar-and-sv-wasule/helmet-and-no-helmet-rider-detection/dataset/6">universe.roboflow.com/gw-khadatkar-and-sv-wasule/helmet-and-no-helmet-rider-detection/dataset/6</a> — licence <strong>CC BY 4.0</strong>, attribution: Wasule S.V and Khadatkar G.W; exported 2025-02-14</td></tr>
+  <tr><td><strong>Images + boxes</strong></td><td>Total <strong>1533 images / 2502 boxes</strong> — train 1070/1735 · valid 309/530 · test 154/237</td></tr>
+  <tr><td><strong>Classes</strong></td><td>Exactly <code>data.yaml</code> order, nc 3: <code>With Helmet</code> (0), <code>Without Helmet</code> (1), <code>licence</code> (2)</td></tr>
+  <tr><td><strong>Per-split class counts</strong></td><td>train 582 / 573 / 580 · valid 196 / 163 / 171 · test 79 / 73 / 85 (With Helmet / Without Helmet / licence); totals 857 / 809 / 836</td></tr>
+</table>
+<p><strong>Why selected:</strong> already in YOLO label format (no annotation work), three relevant and nearly balanced classes covering the safety target (helmet compliance) plus plates, and real street photography rather than staged shots.</p>
+<div class="warn"><strong>Weaknesses (audited, <code>results/data_audit.json</code>):</strong>
+<ul>
+  <li>9 empty label files treated as background by training — 8 in train, 1 in test.</li>
+  <li>1 exact duplicate across splits: <code>train/Cars118</code> ↔ <code>valid/Cars225</code> (sha256 match).</li>
+  <li>13 near-duplicate base-stem collisions across splits (6 of them train↔test); a <strong>clean test subset of 148 images / 217 boxes</strong> is reported alongside the full test set.</li>
+  <li>Small objects: median source image 400×303 px; median box at 640 px — With Helmet 64×101, Without Helmet 50×87, licence 100×106.</li>
+  <li>Daylight colour bias and tiny distant plates; almost no night imagery.</li>
+</ul></div>
+
+<h2>09 Model</h2>
+<table>
+  <tr><th style="width:30%">Setting</th><th>Value (recorded in <code>results/train/args.yaml</code>)</th></tr>
+  <tr><td>Architecture / checkpoint</td><td>YOLO11s (<code>yolo11s.pt</code>), COCO-pretrained; ultralytics 8.4.146</td></tr>
+  <tr><td>Size</td><td>9.46 M parameters, 21.8 GFLOPs at imgsz 640 (measured with <code>model.info()</code>)</td></tr>
+  <tr><td>Training</td><td>epochs 120 max · patience 30 · batch 16 · imgsz 640 · seed 0 · workers 4 · optimizer <code>auto</code> (lr0 0.01, lrf 0.01, momentum 0.937, weight_decay 0.0005, warmup 3 epochs, AMP on)</td></tr>
+  <tr><td>Outcome</td><td>early-stopped at epoch 78; <strong>best epoch 48</strong> with val mAP@0.5 <strong>0.843</strong> / mAP@0.5:0.95 <strong>0.488</strong>; 15.15 min total on RTX 5060 Ti 16 GB</td></tr>
+</table>
+<p><strong>Why s and not n or m:</strong> the nano model is faster but weaker on small targets (distant heads, plates under ~10 px), while a medium model on only 1,070 training images raises overfit risk and cost for a modest gain. The s size sits in between: accurate enough for mAP@0.5 ≈ 0.84 on validation yet still fast (33.7 FPS on the demo video), so the accuracy/speed trade-off works for both analysis and demo.</p>
+<p><strong>Why transfer learning:</strong> COCO-pretrained weights already encode edges, textures and shapes, so the run only teaches the three custom classes on a small dataset — this is what makes a 15-minute fine-tune reach useful accuracy instead of needing a large dataset and long training from scratch.</p>
+
+<h2>10 System Workflow</h2>
+<div class="flow">
+  <div class="step"><b>Input</b>image or video frames</div><div class="arrow">→</div>
+  <div class="step"><b>Preprocess</b>resize to imgsz 640</div><div class="arrow">→</div>
+  <div class="step"><b>Model</b>YOLO11s inference</div><div class="arrow">→</div>
+  <div class="step"><b>Filter</b>confidence ≥ 0.35</div><div class="arrow">→</div>
+  <div class="step"><b>NMS</b>IoU 0.45 dedup</div><div class="arrow">→</div>
+  <div class="step"><b>Draw</b>boxes + labels + counts</div><div class="arrow">→</div>
+  <div class="step"><b>Output</b>annotated image / video / JSON</div>
+</div>
+<p class="small">One line per stage: (1) read image or decode video frame · (2) letterbox-resize to 640 px · (3) forward pass through fine-tuned YOLO11s · (4) drop boxes with confidence below 0.35 · (5) non-maximum suppression at IoU 0.45 removes overlapping duplicates · (6) draw coloured boxes with class + confidence and compute per-class counts · (7) write annotated image, annotated MP4, or JSON records.</p>
+
+<h2>11 Evaluation</h2>
+<p><strong>What the four numbers mean here:</strong> precision = of all boxes drawn on riders/plates, how many are correct (false-alarm rate for the supervisor); recall = of all real riders/plates present, how many were found (missed non-compliant riders are the safety failure); mAP@0.5 = average correctness across the three classes when a hit needs IoU ≥ 0.5 (fairly forgiving placement); mAP@0.5:0.95 = the same averaged over IoU 0.5–0.95, rewarding tight boxes — always the lower number.</p>
+<table>
+  <tr><th>Split</th><th class="num">Images / instances</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">mAP@0.5</th><th class="num">mAP@0.5:0.95</th></tr>
+  <tr><td>Validation</td><td class="num">309 / 530</td><td class="num">0.859</td><td class="num">0.804</td><td class="num">0.844</td><td class="num">0.490</td></tr>
+  <tr><td>Test</td><td class="num">154 / 237</td><td class="num">0.801</td><td class="num">0.744</td><td class="num">0.797</td><td class="num">0.457</td></tr>
+  <tr><td>Test clean (148 imgs)</td><td class="num">148 / 217</td><td class="num">0.792</td><td class="num">0.722</td><td class="num">0.778</td><td class="num">0.446</td></tr>
+</table>
+<table>
+  <tr><th rowspan="2">Class</th><th colspan="4" style="text-align:center">Test (P / R / mAP50 / mAP50-95)</th><th colspan="4" style="text-align:center">Validation</th><th colspan="4" style="text-align:center">Test clean</th></tr>
+  <tr><th class="num">P</th><th class="num">R</th><th class="num">m50</th><th class="num">m50-95</th><th class="num">P</th><th class="num">R</th><th class="num">m50</th><th class="num">m50-95</th><th class="num">P</th><th class="num">R</th><th class="num">m50</th><th class="num">m50-95</th></tr>
+  <tr><td>With Helmet</td><td class="num">0.715</td><td class="num">0.763</td><td class="num">0.806</td><td class="num">0.476</td><td class="num">0.809</td><td class="num">0.837</td><td class="num">0.848</td><td class="num">0.528</td><td class="num">0.704</td><td class="num">0.763</td><td class="num">0.809</td><td class="num">0.472</td></tr>
+  <tr><td>Without Helmet</td><td class="num">0.776</td><td class="num">0.644</td><td class="num">0.696</td><td class="num">0.305</td><td class="num">0.792</td><td class="num">0.678</td><td class="num">0.740</td><td class="num">0.324</td><td class="num">0.741</td><td class="num">0.569</td><td class="num">0.632</td><td class="num">0.271</td></tr>
+  <tr><td>licence</td><td class="num">0.913</td><td class="num">0.824</td><td class="num">0.889</td><td class="num">0.591</td><td class="num">0.975</td><td class="num">0.897</td><td class="num">0.943</td><td class="num">0.618</td><td class="num">0.929</td><td class="num">0.833</td><td class="num">0.893</td><td class="num">0.596</td></tr>
+</table>
+<p><strong>Interpretation:</strong> the weakest class is <em>Without Helmet</em> on every split — test recall <strong>0.644</strong>, mAP@0.5 0.696, and only 0.569 recall on the clean test subset, i.e. about one in three non-compliant riders is missed. The strongest class is <em>licence</em> (test mAP@0.5 <strong>0.889</strong>). Test-clean mAP@0.5 0.778 vs full test 0.797 (gap 0.019) shows the full test set is mildly optimistic because of the 6 train↔test near-duplicate stems; the clean number is the honest one.</p>
+<h3>Threshold sweep (validation, NMS IoU 0.7)</h3>
+<table>
+  <tr><th>conf</th><th class="num">0.25</th><th class="num">0.30</th><th class="num">0.35</th><th class="num">0.45</th><th class="num">0.50</th></tr>
+  <tr><td>Precision</td><td class="num">0.751</td><td class="num">0.777</td><td class="num">0.810</td><td class="num">0.856</td><td class="num">0.875</td></tr>
+  <tr><td>Recall</td><td class="num">0.838</td><td class="num">0.830</td><td class="num">0.830</td><td class="num">0.809</td><td class="num">0.793</td></tr>
+  <tr><td>F1</td><td class="num">0.792</td><td class="num">0.803</td><td class="num">0.820</td><td class="num">0.832</td><td class="num">0.832</td></tr>
+</table>
+<div class="callout"><strong>Chosen demo conf = 0.35.</strong> Its F1 (0.820) is 0.012 below the sweep best (0.832 at conf 0.45), but safety favours recall: without-helmet recall is <strong>0.718 at 0.35 vs 0.687 at 0.45</strong>, and overall recall 0.830 vs 0.809. Missing a no-helmet rider costs more than a false alarm a human reviews.</div>
+<p class="small"><strong>Protocol:</strong> all headline metrics from <code>model/best.pt</code> at conf 0.001, NMS IoU 0.7, imgsz 640 (<code>results/metrics.json</code>). <strong>Confusion-matrix caveat:</strong> the validation matrix computed at conf 0.001 is distorted by low-confidence junk boxes (3039 false-positive boxes), which steal IoU matches and depress the diagonals (0.59 / 0.58 / 0.98); the raw matrix at conf 0.30 reads 0.867 / 0.706 / 0.906 instead. AP metrics are conf-independent, so they are unaffected.</p>
+
+<h2>12 Results</h2>
+<div class="grid2">
+  <figure>
+    <img src="../results/plots/test_BoxPR_curve.png" alt="Test precision-recall curve per class">
+    <figcaption>Test PR curve (conf 0.001, IoU 0.7): licence AP 0.889 highest, Without Helmet 0.696 lowest.</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/plots/test_confusion_matrix_normalized.png" alt="Test confusion matrix normalized">
+    <figcaption>Test confusion matrix (normalized): rows = ground truth, columns = predictions incl. background.</figcaption>
+  </figure>
+</div>
+<figure>
+  <img src="../results/train/results.png" alt="Training curves">
+  <figcaption>Training run (yolo11s, 120 max epochs, patience 30): early-stopped at epoch 78; best epoch 48 with val mAP@0.5 0.843 / mAP@0.5:0.95 0.488; 15.15 min on RTX 5060 Ti.</figcaption>
+</figure>
+<h3>Unseen test predictions (conf 0.35, IoU 0.45, imgsz 640)</h3>
+<div class="grid2">
+  <figure>
+    <img src="../results/unseen_predictions/selected/BikesHelmets247_png.rf.abfc8e3bfa181f570d240aa38da75f79.jpg" alt="Easy case: 4 With Helmet matched">
+    <figcaption><strong>Easy:</strong> BikesHelmets247 — GT 4 With Helmet, predicted 4 With Helmet (IoU 0.70–0.84, conf 0.753–0.776).</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/unseen_predictions/selected/1-62-_jpg.rf.fbb0985aa7130c36ed9300cedcb413bf.jpg" alt="Dense case">
+    <figcaption><strong>Dense:</strong> 1-62 — GT 10 With Helmet + 4 Without Helmet; predicted 8 With Helmet + 3 Without Helmet + 5 licence (4 missed, 1 wrong-class, 6 extra).</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/unseen_predictions/selected/1-63-_jpg.rf.dcd2bbba7df42e9ed42998e6d51179f6.jpg" alt="Failure case 1-63">
+    <figcaption><strong>Failure F1:</strong> 1-63 — GT 3 Without Helmet; only detection <code>licence 0.3715</code>. Observed: congested street, distant back-facing riders, iStock watermarks. Hypothesis: head scores fell below 0.35 while the large foreground plate survived.</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/unseen_predictions/selected/Cars146_png.rf.d4543970f9262985f6c5df66a32ab499.jpg" alt="Failure case Cars146">
+    <figcaption><strong>Failure F4:</strong> Cars146 — GT 4 licence plates (7–11 px tall); 3 missed (best IoU 0.00), plus a <code>With Helmet 0.3593</code> false positive. Hypothesis: plates under ~10 px at 640-scale are below the learned size (median 100×106 px).</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/unseen_predictions/selected/BikesHelmets326_png.rf.0a85ce02f7f9ba1f7fbf02f3fc5de15c.jpg" alt="Negative case BikesHelmets326">
+    <figcaption><strong>Negative:</strong> BikesHelmets326 — empty GT; two duplicate conflicting boxes <code>Without Helmet 0.4367</code> + <code>With Helmet 0.3916</code> (IoU ≈ 0.93) on one green-helmeted rider: both helmet classes fire on the same head.</figcaption>
+  </figure>
+  <figure>
+    <img src="../results/demo_frames/frame_2.jpg" alt="Demo frame with detections">
+    <figcaption><strong>Demo frame</strong> (clip gettyimages-470077914, 317 frames, 768×432 @ 24 fps): 760 detections — With Helmet 585, licence 106, Without Helmet 69 — in 306/317 frames.</figcaption>
+  </figure>
+</div>
+<div class="callout"><strong>Demo measurement (offline file, not a live camera):</strong> pipeline <strong>33.7 FPS</strong> (9.42 s wall for 317 frames, decode + inference + drawing + encode included); model inference mean <strong>25.07 ms</strong> / median 20.78 ms per frame on NVIDIA RTX 5060 Ti. Full numbers: <code>results/demo_stats.json</code>; per-image predictions: <code>results/unseen_predictions/predictions.json</code> (154 test images → 268 predictions, 37 missed GT, 14 wrong-class, 68 extra).</div>
+
+<h2>13 Challenges</h2>
+<ul>
+  <li><strong>Without Helmet is the weakest class</strong> — test recall 0.644 (0.569 clean), mAP@0.5 0.696: the safety-critical class is exactly the one the model misses most.</li>
+  <li><strong>Tiny/distant objects</strong> — heads of ~10–18 px and plates 7–11 px tall are missed (1-63, Cars146, Cars277, BikesHelmets462); a few pixels of box jitter drops IoU below 0.5.</li>
+  <li><strong>Off-distribution imagery</strong> — a black-and-white vintage photo (BikesHelmets540) got zero detections: monochrome, soft caps, colour bias of the training set.</li>
+  <li><strong>Leakage in the data</strong> — 1 exact duplicate (train↔valid) and 13 near-duplicate stem collisions (6 train↔test); the clean test subset drops 0.019 mAP@0.5 below full test.</li>
+  <li><strong>Label quality</strong> — 9 empty label files are trained as background (8 train + 1 test), and the negative image BikesHelmets326 likely has an annotation gap.</li>
+  <li><strong>Confusion-matrix artefact</strong> — evaluating at conf 0.001 floods the matrix with 3039 low-confidence false-positive boxes, distorting the validation diagonals (documented in Section 11).</li>
+  <li><strong>Threshold trade-off</strong> — at conf 0.35, 27 detections sit in the borderline [0.35, 0.45) band and 9 test images end with zero boxes; raising the threshold to 0.45 improves F1 but lowers without-helmet recall.</li>
+  <li><strong>Training dynamics</strong> — early stop at epoch 78 with the best model at epoch 48 indicates the small 1,070-image split starts overfitting after ~epoch 50.</li>
+  <li><strong>Speed claim discipline</strong> — 33.7 FPS is offline video-file processing; no live webcam or stream guarantee was tested.</li>
+</ul>
+
+<h2>14 Future Improvements</h2>
+<ol>
+  <li><strong>Target the weakest class:</strong> add more Without Helmet examples (especially small, distant and low-light riders) or apply brightness/blur augmentation, then re-check test recall against the 0.75 objective.</li>
+  <li><strong>Resolve small-object limits:</strong> train/evaluate at higher imgsz (800/960) or multi-scale so ~10 px heads and plates exceed the current resolution floor; clean the 13 near-duplicate stems and review the 9 empty labels, then re-baseline on a leakage-free test set.</li>
+  <li><strong>From frames to counts:</strong> add tracking so the same rider is counted once across video frames instead of per-frame detections, and compare a larger model size (yolo11m) against yolo11s for the accuracy/speed trade-off.</li>
+</ol>
+
+<footer>
+  <strong>Prepared by Youssif Khaled — DOTPY Academy Object Detection Final Project.</strong><br>
+  Dataset: "Helmet and no helmet rider detection" v6 by Wasule S.V and Khadatkar G.W on Roboflow Universe, licensed <strong>CC BY 4.0</strong> (attribution above).<br>
+  <span class="small">Artifacts &amp; reproduction: see <code>README.md</code> and <code>notebook.ipynb</code>; metrics in <code>results/metrics.json</code>, failures in <code>results/failure_analysis.md</code>.</span>
+</footer>
+
+</body>
+</html>
