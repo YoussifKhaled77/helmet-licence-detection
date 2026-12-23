@@ -14,3 +14,6 @@ nbformat
 nbclient
 nbconvert
 ipykernel
+
+# Streamlit web app (app.py)
+streamlit==1.64.0

@@ -95,6 +95,8 @@ SRS_Documentation.pdf          SRS (14 parts), rendered from HTML
 srs/SRS_Documentation.html     SRS source
 notebook.ipynb                 executed end-to-end notebook (imports src/)
 requirements.txt               pinned runtime + notebook deps
+app.py                         Streamlit web app (upload -> annotated output)
+.streamlit/config.toml         Streamlit dark theme + 200 MB upload limit
 model/best.pt                  trained YOLO11s weights (committed)
 src/
   config.py                    central paths + training/inference constants
@@ -171,13 +173,27 @@ Optional SRS rebuild (HTML → PDF with Edge headless):
 
 `model/best.pt` is already committed, so steps 4–6 run **without** retraining (steps 1–3 are for full reproduction).
 
-## 8. Results Reproduction Notes
+## 8. Streamlit Web App
+
+Local web GUI in [`app.py`](app.py) (theme/limits in [`.streamlit/config.toml`](.streamlit/config.toml)); no cloud deployment is set up or claimed.
+
+```powershell
+streamlit run app.py
+```
+
+- **Features:** upload one photo or video, view original vs annotated side by side, per-class counts and timing metrics, download the annotated file. Thresholds come from [`src/config.py`](src/config.py): conf 0.35, IoU 0.45, imgsz 640.
+- **Required model file:** `model/best.pt` must exist (already committed).
+- **Upload formats:** images `.jpg .jpeg .png .bmp .webp`; videos `.mp4 .mov .avi .mkv .webm`. Max 200 MB per file (`.streamlit/config.toml` `server.maxUploadSize`).
+- **Video limits:** at most 900 frames per run (selectable 150/300/600/900 in the form). Output is annotated MP4 **without audio** — input audio is dropped. Codec `avc1` (H.264) with `mp4v` fallback; `mp4v` playback varies by browser, the download always works.
+- **Privacy:** processing runs locally in your session; files are not sent to any external server.
+
+## 9. Results Reproduction Notes
 
 - Random seed **0** everywhere (`src/config.py`); all metrics come from a **single training run** on the RTX 5060 Ti 16 GB.
 - Outputs land in committed paths: `results/metrics.json`, `results/plots/`, `results/train/`, `results/unseen_predictions/`; raw training runs go to `runs/` (gitignored).
 - The notebook re-runs the validation evaluation (~21 s) and asserts the metrics match `results/metrics.json` with zero diff.
 
-## 9. Failure Analysis
+## 10. Failure Analysis
 
 Details and evidence: [`results/failure_analysis.md`](results/failure_analysis.md). Summary of unseen test predictions (154 images → 268 predictions at conf 0.35, 37 missed GT boxes, 9 images with zero detections):
 
@@ -186,7 +202,7 @@ Details and evidence: [`results/failure_analysis.md`](results/failure_analysis.m
 - **Dense back-view riders:** 3 `Without Helmet` heads missed on a watermarked street photo (`1-63-`), only the large foreground plate detected.
 - **Empty-label negative image:** duplicate conflicting boxes on one head — `Without Helmet 0.4367` + `With Helmet 0.3916` (`BikesHelmets326`).
 
-## 10. Limitations & Future Improvements
+## 11. Limitations & Future Improvements
 
 - `Without Helmet` recall is the lowest (0.644 on test) — the safety-critical class needs more data.
 - Tiny/distant objects (plates, heads under ~20 px) are reliably missed at imgsz 640.
@@ -195,7 +211,7 @@ Details and evidence: [`results/failure_analysis.md`](results/failure_analysis.m
 - Demo is offline video processing, not a live webcam stream.
 - Next steps: more `Without Helmet` + low-light data; higher `imgsz` or a tiny-object/tiled strategy; multi-object tracking for video; label cleanup (empty labels, conflicting boxes); compare model sizes (yolo11n/s/m).
 
-## 11. Deliverables
+## 12. Deliverables
 
 | Brief item | Where |
 |---|---|
@@ -210,7 +226,7 @@ Details and evidence: [`results/failure_analysis.md`](results/failure_analysis.m
 
 Repository: <https://github.com/YoussifKhaled77/helmet-licence-detection> (private while building — switch to public before sharing).
 
-## 12. Credits & Licence
+## 13. Credits & Licence
 
 - Dataset: *Helmet and no helmet rider detection v6 (Balanced)* by **Wasule S.V and Khadatkar G.W**, Roboflow Universe, licensed **CC BY 4.0** — <https://universe.roboflow.com/gw-khadatkar-and-sv-wasule/helmet-and-no-helmet-rider-detection/dataset/6>.
 - Model: YOLO11s (Ultralytics), COCO-pretrained weights.
