@@ -26,6 +26,7 @@ from config import (
     IMGSZ,
     PROJECT_ROOT,
     RESULTS_DIR,
+    repo_relative,
 )
 from data_check import base_stem
 
@@ -254,6 +255,9 @@ def main() -> int:
     copied: list[str] = []
     for prefix, block in (("val_", val), ("test_", test), ("test_clean_", test_clean)):
         copied += copy_plots(Path(block["run_dir"]), prefix)
+    # plots copied from the real run dirs first; reports store relative paths
+    for block in (val, test, test_clean):
+        block["run_dir"] = repo_relative(block["run_dir"])
     train_png = RESULTS_DIR / "train" / "results.png"
     if train_png.exists():
         shutil.copy2(train_png, PLOTS_DIR / "train_results.png")

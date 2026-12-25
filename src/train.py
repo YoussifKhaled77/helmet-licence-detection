@@ -32,6 +32,7 @@ from config import (
     RESULTS_DIR,
     SEED,
     WORKERS,
+    repo_relative,
 )
 
 RUN_PROJECT = PROJECT_ROOT / "runs" / "detect"
@@ -137,14 +138,24 @@ def publish_full_run(run_dir: Path, epochs: int, duration_min: float, trainer) -
         if src.exists():
             shutil.copy2(src, train_out / filename)
 
+    # args.yaml from ultralytics embeds absolute paths; strip this machine's
+    # root prefix so the stored copy stays portable (training args unchanged)
+    args_copy = train_out / "args.yaml"
+    if args_copy.exists():
+        text = args_copy.read_text(encoding="utf-8")
+        args_copy.write_text(
+            text.replace(str(PROJECT_ROOT) + "\\", "").replace(str(PROJECT_ROOT) + "/", ""),
+            encoding="utf-8",
+        )
+
     # 3) machine-readable summary (metrics keys vary between versions -> dump all)
     metrics = {k: to_float(v) for k, v in (getattr(trainer, "metrics", None) or {}).items()}
     if not metrics:
         # trainer.metrics can be empty after the final best.pt validation -> use results.csv
         metrics = csv_row_metrics(run_dir, row=-1)
     summary = {
-        "run_dir": str(run_dir),
-        "best_pt": str(BEST_MODEL_PATH),
+        "run_dir": repo_relative(run_dir),
+        "best_pt": repo_relative(BEST_MODEL_PATH),
         "epochs_completed": completed_epochs(run_dir, epochs),  # actual rows, not requested
         "duration_min": round(duration_min, 2),
         "final_train_loss": final_train_loss(run_dir),

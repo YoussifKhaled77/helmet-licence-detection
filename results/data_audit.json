@@ -415,7 +415,7 @@
     ]
   },
   "data_yaml": {
-    "path": "<project-root>\\data\\dataset\\data.yaml",
+    "path": "data/dataset/data.yaml",
     "resolved": true,
     "nc": 3,
     "names": [
@@ -425,9 +425,9 @@
     ],
     "names_match_expected": true,
     "nc_match": true,
-    "train": "<project-root>\\data\\dataset\\train\\images",
-    "val": "<project-root>\\data\\dataset\\valid\\images",
-    "test": "<project-root>\\data\\dataset\\test\\images",
+    "train": "data/dataset/train/images",
+    "val": "data/dataset/valid/images",
+    "test": "data/dataset/test/images",
     "paths_exist": true
   },
   "environment": {
@@ -464,8 +464,7 @@
         "msedge.exe"
       ],
       "chrome": [
-        "chrome.exe",
-        "<user-home>\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe"
+        "chrome.exe"
       ]
     }
   },

@@ -13,7 +13,7 @@ Ultralytics 8.4.146  Python-3.11.9 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX
 YOLO11s summary (fused): 100 layers, 9,413,961 parameters, 0 gradients, 21.4 GFLOPs
 [34m[1mval: [0mFast image access  (ping: 0.10.0 ms, read: 188.240.5 MB/s, size: 18.8 KB)
 
-[K[34m[1mval: [0mScanning <project-root>\data\dataset\test\labels.cache... 154 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154  0.0s
+[K[34m[1mval: [0mScanning data\dataset\test\labels.cache... 154 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154  0.0s
 
 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 10% ━─────────── 1/10 1.0it/s 0.3s<9.0s
 [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 2/10 3.0it/s 0.4s<2.7s

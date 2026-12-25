@@ -1,6 +1,6 @@
 {
-  "run_dir": "<project-root>\\runs\\detect\\helmet_yolo11s",
-  "best_pt": "<project-root>\\model\\best.pt",
+  "run_dir": "runs/detect/helmet_yolo11s",
+  "best_pt": "model/best.pt",
   "epochs_completed": 78,
   "duration_min": 15.15,
   "final_train_loss": 2.5855,

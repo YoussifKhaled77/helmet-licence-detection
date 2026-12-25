@@ -40,7 +40,7 @@
       "Without Helmet": 163,
       "licence": 171
     },
-    "run_dir": "<project-root>\\runs\\detect\\eval_valid-2"
+    "run_dir": "runs/detect/eval_valid-2"
   },
   "test": {
     "overall": {
@@ -78,7 +78,7 @@
       "Without Helmet": 73,
       "licence": 85
     },
-    "run_dir": "<project-root>\\runs\\detect\\eval_test-2"
+    "run_dir": "runs/detect/eval_test-2"
   },
   "test_clean": {
     "overall": {
@@ -116,7 +116,7 @@
       "Without Helmet": 58,
       "licence": 84
     },
-    "run_dir": "<project-root>\\runs\\detect\\eval_test_clean-2"
+    "run_dir": "runs/detect/eval_test_clean-2"
   },
   "threshold_sweep": {
     "0.25": {

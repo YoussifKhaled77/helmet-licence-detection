@@ -8,6 +8,19 @@ from pathlib import Path
 
 # --- Paths ---------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def repo_relative(path) -> str:
+    """POSIX path relative to PROJECT_ROOT; basename only when outside.
+
+    Keeps absolute local paths out of tracked reports (privacy hygiene).
+    """
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return p.name
+
 DATASET_DIR = PROJECT_ROOT / "data" / "dataset"
 DATA_YAML = DATASET_DIR / "data.yaml"
 VIDEOS_INPUT_DIR = PROJECT_ROOT / "videos" / "input"

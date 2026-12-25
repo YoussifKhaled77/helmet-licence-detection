@@ -31,6 +31,7 @@ from config import (
     PROJECT_ROOT,
     RESULTS_DIR,
     VIDEOS_INPUT_DIR,
+    repo_relative,
 )
 
 # Ground-truth instance counts recorded in docs/plan.md (T-001).
@@ -256,18 +257,20 @@ def audit_data_yaml() -> dict:
 
     resolved = check_det_dataset(str(DATA_YAML), autodownload=False)
     names = list(resolved.get("names", {}).values()) if isinstance(resolved.get("names"), dict) else list(resolved.get("names") or [])
-    paths = {k: resolved.get(k) for k in ("train", "val", "test")}
+    raw_paths = {k: resolved.get(k) for k in ("train", "val", "test")}
+    # raw paths stay absolute for the existence check; the report stores
+    # repo-relative POSIX strings only (no machine-specific absolute paths)
     return {
-        "path": str(DATA_YAML),
+        "path": repo_relative(DATA_YAML),
         "resolved": True,
         "nc": resolved.get("nc"),
         "names": names,
         "names_match_expected": names == CLASS_NAMES,
         "nc_match": resolved.get("nc") == len(CLASS_NAMES),
-        "train": paths["train"],
-        "val": paths["val"],
-        "test": paths["test"],
-        "paths_exist": all(Path(p).exists() for p in paths.values() if p),
+        "train": repo_relative(raw_paths["train"]) if raw_paths["train"] else raw_paths["train"],
+        "val": repo_relative(raw_paths["val"]) if raw_paths["val"] else raw_paths["val"],
+        "test": repo_relative(raw_paths["test"]) if raw_paths["test"] else raw_paths["test"],
+        "paths_exist": all(Path(p).exists() for p in raw_paths.values() if p),
     }
 
 
@@ -284,11 +287,11 @@ def audit_environment() -> dict:
             if base:
                 candidate = Path(base) / rel
                 if candidate.exists():
-                    hits.append(str(candidate))
+                    hits.append(candidate.name)  # executable name only, no dirs
         which = shutil.which("msedge" if browser == "edge" else browser)
-        if which and which not in hits:
-            hits.append(which)
-        browsers[browser] = hits
+        if which:
+            hits.append(Path(which).name)
+        browsers[browser] = list(dict.fromkeys(hits))  # deduped, order kept
 
     cuda = torch.cuda.is_available()
     return {

@@ -22,6 +22,8 @@ venv/
 opencode.jsonc
 docs/
 Object_Detection_Final_Task.pdf
+# Local-only agent instructions (machine-specific, not tracked)
+AGENTS.md
 
 # OS / editors
 .DS_Store

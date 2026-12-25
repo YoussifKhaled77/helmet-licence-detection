@@ -342,9 +342,7 @@ def test_metric_recomputation():
     model = YOLO(str(MODEL_PATH))
 
     # Load stored metrics
-    metrics_path = Path("<project-root>/results/metrics.json")
-    if not metrics_path.exists():
-        metrics_path = Path("results/metrics.json")
+    metrics_path = RESULTS_DIR / "metrics.json"
     with open(metrics_path, "r", encoding="utf-8") as f:
         stored_metrics = json.load(f)
 
@@ -650,6 +648,24 @@ def test_git_hygiene():
     for prefix in excluded_prefixes:
         matching = [f for f in tracked if f.startswith(prefix)]
         assert not matching, f"tracked files under excluded prefix '{prefix}': {matching}"
+
+    # AGENTS.md is NOT tracked (it is gitignored and staged for deletion)
+    assert "AGENTS.md" not in tracked, "AGENTS.md should NOT be tracked"
+
+    # Key files remain tracked
+    tracked_basenames = [f.split("/")[-1] for f in tracked]
+    for kf in ["app.py", ".streamlit/config.toml", "results/data_audit.json",
+               "results/metrics.json", "notebook.ipynb"]:
+        assert kf in tracked_basenames or any(kf in f for f in tracked), (
+            f"key file {kf} should remain tracked"
+        )
+
+    # No tracked text file outside tests/ contains a local user path
+    result3 = subprocess.run(
+        ["git", "grep", "-l", "-I", "-E", "C:[\\\\/]+Users|OneDrive", "--", ".", ":!tests/"],
+        capture_output=True, text=True, cwd=str(PROJECT_ROOT)
+    )
+    assert result3.stdout == "", f"Local user paths found in tracked files: {result3.stdout}"
 
 
 # ===================================================================
@@ -992,6 +1008,41 @@ def test_config_and_requirements():
 
 
 # ===================================================================
+# TEST 13b: Config helpers - repo_relative and path hygiene
+# ===================================================================
+def test_repo_relative_and_path_hygiene():
+    """Verify repo_relative produces POSIX paths and stored results are relative."""
+    from src.config import repo_relative
+    from pathlib import Path
+
+    # repo_relative should produce POSIX path relative to PROJECT_ROOT
+    result = repo_relative(PROJECT_ROOT / "model" / "best.pt")
+    assert result == "model/best.pt", f"repo_relative expected 'model/best.pt', got '{result}'"
+    assert "\\" not in result, f"repo_relative result should contain no backslash, got '{result}'"
+
+    # Check stored metrics run_dir values are relative (no absolute paths)
+    metrics_path = RESULTS_DIR / "metrics.json"
+    if metrics_path.exists():
+        metrics = load_json(metrics_path)
+        # Check run_dir values in metrics are relative, not absolute Windows paths
+        for split in ["val", "test", "test_clean"]:
+            run_dir = metrics.get(split, {}).get("run_dir", "")
+            if run_dir:
+                assert not run_dir.startswith("C:/"), f"run_dir {split} is absolute: {run_dir}"
+                assert "\\" not in run_dir, f"run_dir {split} contains backslash: {run_dir}"
+
+    # Check data_audit path fields have no absolute local user paths
+    audit_path = RESULTS_DIR / "data_audit.json"
+    if audit_path.exists():
+        audit = load_json(audit_path)
+        for split in audit.get("splits", {}):
+            for field in audit["splits"][split]:
+                val = audit["splits"][split][field]
+                if isinstance(val, str) and ("C:/" in val or "OneDrive" in val):
+                    assert False, f"data_audit {split}.{field} contains absolute local path: {val}"
+
+
+# ===================================================================
 # MAIN: Run all tests and produce report
 # ===================================================================
 def main():
@@ -1021,6 +1072,7 @@ def main():
         ("test_process_video_short_clip", test_process_video_short_clip),
         ("test_app_test_hero_text", test_app_test_hero_text),
         ("test_config_and_requirements", test_config_and_requirements),
+        ("test_repo_relative_and_path_hygiene", test_repo_relative_and_path_hygiene),
     ]
 
     passed = 0
