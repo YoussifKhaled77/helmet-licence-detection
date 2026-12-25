@@ -168,7 +168,7 @@ python -m nbconvert --to notebook --execute --inplace notebook.ipynb
 Optional SRS rebuild (HTML → PDF with Edge headless):
 
 ```powershell
-& "msedge.exe" --headless --print-to-pdf="SRS_Documentation.pdf" "srs\SRS_Documentation.html"
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --print-to-pdf="SRS_Documentation.pdf" "srs\SRS_Documentation.html"
 ```
 
 `model/best.pt` is already committed, so steps 4–6 run **without** retraining (steps 1–3 are for full reproduction).
